@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🚀 Мое первое P2P приложение</title>
+    <meta charset="utf-8">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 800px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #4a5568;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.8;
+            font-size: 1.1rem;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .test-section {
+            margin-bottom: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+        
+        .test-section:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        .test-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            color: #2d3748;
+        }
+        
+        .test-title .icon {
+            font-size: 1.8rem;
+            margin-right: 15px;
+        }
+        
+        .button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .button:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .button .btn-icon {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .success {
+            background: #c6f6d5;
+            border-left: 5px solid #38a169;
+            color: #22543d;
+        }
+        
+        .error {
+            background: #fed7d7;
+            border-left: 5px solid #e53e3e;
+            color: #742a2a;
+        }
+        
+        .info {
+            background: #bee3f8;
+            border-left: 5px solid #3182ce;
+            color: #2a4365;
+        }
+        
+        .connection-status {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background: #f7fafc;
+        }
+        
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .status-online {
+            background: #38a169;
+        }
+        
+        .status-offline {
+            background: #e53e3e;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .logs {
+            background: #1a202c;
+            color: #a0aec0;
+            padding: 20px;
+            border-radius: 8px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 30px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+        
+        .log-entry {
+            margin-bottom: 5px;
+            padding: 5px;
+            border-left: 3px solid transparent;
+        }
+        
+        .log-success { border-left-color: #38a169; }
+        .log-error { border-left-color: #e53e3e; }
+        .log-info { border-left-color: #3182ce; }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #f7fafc;
+            color: #718096;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 600px) {
+            .content { padding: 20px; }
+            .button { width: 100%; margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌐 P2P Тестовое приложение</h1>
+            <p>Простой тест соединения через интернет</p>
+        </div>
+        
+        <div class="content">
+            <!-- Тест 1: Проверка сервера -->
+            <div class="test-section">
+                <div class="test-title">
+                    <span class="icon">🔍</span>
+                    <span>Тест 1: Подключение к серверу</span>
+                </div>
+                <p>Проверим, можете ли вы подключиться к внешнему серверу</p>
+                <button class="button" onclick="testServer()">
+                    <span class="btn-icon">⚡</span> Запустить тест
+                </button>
+                <div id="result1" class="result"></div>
+            </div>
+            
+            <!-- Тест 2: Ваш IP адрес -->
+            <div class="test-section">
+                <div class="test-title">
+                    <span class="icon">🌍</span>
+                    <span>Тест 2: Ваш IP адрес</span>
+                </div>
+                <p>Узнаем ваш публичный IP адрес</p>
+                <button class="button" onclick="testIP()">
+                    <span class="btn-icon">📡</span> Узнать мой IP
+                </button>
+                <div id="result2" class="result"></div>
+            </div>
+            
+            <!-- Тест 3: WebRTC соединение -->
+            <div class="test-section">
+                <div class="test-title">
+                    <span class="icon">🔗</span>
+                    <span>Тест 3: P2P WebRTC</span>
+                </div>
+                <p>Проверка возможности установить прямое соединение</p>
+                <button class="button" onclick="testWebRTC()">
+                    <span class="btn-icon">🚀</span> Тест P2P
+                </button>
+                <div id="result3" class="result"></div>
+            </div>
+            
+            <!-- Статус подключения -->
+            <div class="connection-status">
+                <div class="status-dot status-offline" id="statusDot"></div>
+                <span id="statusText">Отключено</span>
+            </div>
+            
+            <!-- Логи -->
+            <div class="logs">
+                <div id="logContainer"></div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Создано с помощью GitHub Pages | Обновление: <span id="currentTime"></span></p>
+        </div>
+    </div>
+
+    <script>
+        // Функция для логов
+        function addLog(message, type = 'info') {
+            const logContainer = document.getElementById('logContainer');
+            const logEntry = document.createElement('div');
+            logEntry.className = `log-entry log-${type}`;
+            logEntry.innerHTML = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logContainer.appendChild(logEntry);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+        
+        // Функция для отображения результатов
+        function showResult(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.innerHTML = message;
+            element.className = `result ${type}`;
+            element.style.display = 'block';
+            
+            // Обновляем статус
+            updateStatus(type === 'success' ? 'online' : 'offline');
+        }
+        
+        // Обновление статуса
+        function updateStatus(status) {
+            const dot = document.getElementById('statusDot');
+            const text = document.getElementById('statusText');
+            
+            if (status === 'online') {
+                dot.className = 'status-dot status-online';
+                text.textContent = 'Подключено';
+            } else {
+                dot.className = 'status-dot status-offline';
+                text.textContent = 'Отключено';
+            }
+        }
+        
+        // Тест 1: Подключение к серверу
+        async function testServer() {
+            addLog('Начинаем тест подключения к серверу...', 'info');
+            showResult('result1', '🔄 Подключаемся к серверу...', 'info');
+            
+            try {
+                // Используем несколько серверов для надежности
+                const servers = [
+                    'https://httpbin.org/get',
+                    'https://api.ipify.org?format=json',
+                    'https://worldtimeapi.org/api/ip'
+                ];
+                
+                for (let url of servers) {
+                    try {
+                        const response = await fetch(url, { timeout: 5000 });
+                        if (response.ok) {
+                            const data = await response.json();
+                            addLog(`✅ Успешно подключились к ${url}`, 'success');
+                            
+                            showResult('result1', 
+                                `✅ Сервер доступен!<br>
+                                 📡 URL: ${url}<br>
+                                 ⏱️ Время ответа: ${response.headers.get('date') || 'неизвестно'}`,
+                                'success'
+                            );
+                            updateStatus('online');
+                            return;
+                        }
+                    } catch (e) {
+                        addLog(`⚠️ Не удалось подключиться к ${url}: ${e.message}`, 'error');
+                    }
+                }
+                
+                throw new Error('Все серверы недоступны');
+                
+            } catch (error) {
+                addLog(`❌ Ошибка подключения: ${error.message}`, 'error');
+                showResult('result1', 
+                    `❌ Не удалось подключиться к серверу<br>
+                     🔧 Возможные причины:<br>
+                     • Проверьте интернет-соединение<br>
+                     • Отключите VPN<br>
+                     • Проверьте файервол`, 
+                    'error'
+                );
+                updateStatus('offline');
+            }
+        }
+        
+        // Тест 2: Получение IP адреса
+        async function testIP() {
+            addLog('Определяем IP адрес...', 'info');
+            showResult('result2', '🔄 Определяем ваш IP адрес...', 'info');
+            
+            try {
+                // Пробуем несколько сервисов определения IP
+                const ipServices = [
+                    'https://api.ipify.org?format=json',
+                    'https://ipapi.co/json/',
+                    'https://ipinfo.io/json'
+                ];
+                
+                for (let url of ipServices) {
+                    try {
+                        const response = await fetch(url);
+                        const data = await response.json();
+                        
+                        const ip = data.ip || data.query;
+                        const city = data.city || data.region || 'неизвестно';
+                        const country = data.country || data.country_name || 'неизвестно';
+                        const isp = data.org || data.isp || 'неизвестно';
+                        
+                        addLog(`✅ Ваш IP: ${ip} (${city}, ${country})`, 'success');
+                        
+                        showResult('result2',
+                            `✅ Ваш IP адрес:<br>
+                             📍 IP: <strong>${ip}</strong><br>
+                             🏙️ Город: ${city}<br>
+                             🇷🇺 Страна: ${country}<br>
+                             📡 Провайдер: ${isp}<br>
+                             <small>Это ваш публичный IP, который видят серверы</small>`,
+                            'success'
+                        );
+                        
+                        // Сохраняем IP для других тестов
+                        window.userIP = ip;
+                        updateStatus('online');
+                        return;
+                        
+                    } catch (e) {
+                        addLog(`⚠️ Не удалось получить IP от ${url}`, 'error');
+                    }
+                }
+                
+                throw new Error('Не удалось определить IP');
+                
+            } catch (error) {
+                addLog(`❌ Ошибка определения IP: ${error.message}`, 'error');
+                showResult('result2', '❌ Не удалось определить IP адрес', 'error');
+                updateStatus('offline');
+            }
+        }
+        
+        // Тест 3: WebRTC соединение
+        async function testWebRTC() {
+            addLog('Тестируем WebRTC соединение...', 'info');
+            showResult('result3', '🔄 Тестируем P2P возможности...', 'info');
+            
+            try {
+                // Проверяем поддержку WebRTC
+                if (!window.RTCPeerConnection) {
+                    throw new Error('WebRTC не поддерживается вашим браузером');
+                }
+                
+                // Создаем два соединения (симулируем двух пользователей)
+                const pc1 = new RTCPeerConnection({
+                    iceServers: [
+                        { urls: 'stun:stun.l.google.com:19302' },
+                        { urls: 'stun:stun1.l.google.com:19302' }
+                    ]
+                });
+                
+                const pc2 = new RTCPeerConnection({
+                    iceServers: [
+                        { urls: 'stun:stun.l.google.com:19302' },
+                        { urls: 'stun:stun1.l.google.com:19302' }
+                    ]
+                });
+                
+                let connectionEstablished = false;
+                
+                // Настраиваем обработчики ICE кандидатов
+                pc1.onicecandidate = (event) => {
+                    if (event.candidate) {
+                        pc2.addIceCandidate(event.candidate).catch(() => {});
+                    }
+                };
+                
+                pc2.onicecandidate = (event) => {
+                    if (event.candidate) {
+                        pc1.addIceCandidate(event.candidate).catch(() => {});
+                    }
+                };
+                
+                // Создаем канал данных
+                const dataChannel = pc1.createDataChannel('test-channel');
+                
+                dataChannel.onopen = () => {
+                    connectionEstablished = true;
+                    addLog('✅ Data Channel открыт!', 'success');
+                    
+                    dataChannel.send('Привет от P2P!');
+                    dataChannel.send(JSON.stringify({
+                        type: 'test',
+                        message: 'Это тестовое сообщение',
+                        timestamp: Date.now()
+                    }));
+                };
+                
+                dataChannel.onmessage = (event) => {
+                    addLog(`📨 Получено: ${event.data}`, 'info');
+                };
+                
+                pc2.ondatachannel = (event) => {
+                    const channel = event.channel;
+                    channel.onmessage = (event) => {
+                        addLog(`📨 Получено в pc2: ${event.data}`, 'info');
+                        channel.send('Ответное сообщение!');
+                    };
+                };
+                
+                // Создаем соединение
+                const offer = await pc1.createOffer();
+                await pc1.setLocalDescription(offer);
+                await pc2.setRemoteDescription(offer);
+                
+                const answer = await pc2.createAnswer();
+                await pc2.setLocalDescription(answer);
+                await pc1.setRemoteDescription(answer);
+                
+                // Ждем установления соединения
+                await new Promise((resolve) => {
+                    setTimeout(() => {
+                        if (connectionEstablished) {
+                            addLog('✅ P2P соединение успешно установлено!', 'success');
+                            showResult('result3',
+                                `✅ P2P соединение работает!<br>
+                                 🔗 Тип: Data Channel<br>
+                                 📊 Состояние: stable<br>
+                                 🎯 Возможности: отправка сообщений, файлов`,
+                                'success'
+                            );
+                            updateStatus('online');
+                        } else {
+                            throw new Error('Соединение не установлено');
+                        }
+                        resolve();
+                    }, 2000);
+                });
+                
+                // Закрываем соединения
+                setTimeout(() => {
+                    pc1.close();
+                    pc2.close();
+                    addLog('Соединения закрыты', 'info');
+                }, 5000);
+                
+            } catch (error) {
+                addLog(`❌ Ошибка WebRTC: ${error.message}`, 'error');
+                showResult('result3',
+                    `❌ WebRTC не работает<br>
+                     🔧 Возможные причины:<br>
+                     • Браузер не поддерживает WebRTC<br>
+                     • Заблокирован доступ к STUN серверам<br>
+                     • Проблемы с NAT`,
+                    'error'
+                );
+                updateStatus('offline');
+            }
+        }
+        
+        // Автоматическое обновление времени
+        function updateTime() {
+            document.getElementById('currentTime').textContent = 
+                new Date().toLocaleTimeString('ru-RU');
+        }
+        
+        // Инициализация
+        window.onload = () => {
+            updateTime();
+            setInterval(updateTime, 1000);
+            addLog('🚀 Приложение загружено и готово к тестам', 'info');
+            addLog('👉 Нажмите кнопки выше для запуска тестов', 'info');
+        };
+        
+        // Обработка ошибок fetch с таймаутом
+        const originalFetch = window.fetch;
+        window.fetch = function(resource, options = {}) {
+            const timeout = options.timeout || 10000;
+            const controller = new AbortController();
+            const id = setTimeout(() => controller.abort(), timeout);
+            
+            return originalFetch(resource, {
+                ...options,
+                signal: controller.signal
+            }).then(response => {
+                clearTimeout(id);
+                return response;
+            }).catch(error => {
+                clearTimeout(id);
+                throw error;
+            });
+        };
+    </script>
+</body>
+</html>
